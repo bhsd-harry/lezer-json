@@ -12,12 +12,11 @@ const isValid = (data: string, jsonc?: boolean): void => {
 };
 
 const isInvalid = (data: string, jsonc?: boolean): void => {
-	try {
-		(jsonc ? jsoncParser : jsonParser).parse(data);
-		assert.fail('Expected Lezer parser to fail');
-	} catch (e) {
-		assert.ok(e instanceof SyntaxError, data);
-	}
+	assert.throws(
+		() => (jsonc ? jsoncParser : jsonParser).parse(data),
+		SyntaxError,
+		data,
+	);
 };
 
 describe('JSON Lint', () => {

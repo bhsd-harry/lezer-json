@@ -7,7 +7,7 @@ import {
 	LanguageSupport,
 	syntaxTree,
 } from '@codemirror/language';
-import {lintJSON, lintJSONC} from '@bhsd/common';
+import {lintJSON, lintJSONC} from 'jsonc-linter';
 import {parser} from './parser.js';
 import type {LintSource, Diagnostic} from '@codemirror/lint';
 import type {Completion, CompletionSource} from '@codemirror/autocomplete';
