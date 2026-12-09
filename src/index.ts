@@ -9,7 +9,7 @@ import {
 } from '@codemirror/language';
 import {lintJSON, lintJSONC} from 'jsonc-linter';
 import {parser} from './parser.js';
-import type {LintSource, Diagnostic} from '@codemirror/lint';
+import type {LintSource, Diagnostic, Action} from '@codemirror/lint';
 import type {Completion, CompletionSource} from '@codemirror/autocomplete';
 
 const props = [
@@ -78,7 +78,22 @@ export const json = (dialect?: 'jsonc'): LanguageSupport => {
 };
 
 const getLintSource = (lint: typeof lintJSON): LintSource => ({state: {doc}}) => lint(doc.toString())
-	.map(({message, from, to = from, severity}): Diagnostic => ({message, severity, from, to}));
+	.map(({message, from, to = from, severity, suggestions = []}): Diagnostic => ({
+		message,
+		severity,
+		from,
+		to,
+		actions: suggestions.map(({desc, range, text}): Action => ({
+			name: desc,
+			apply(view, f, t): void {
+				if (from === f && to === t) {
+					view.dispatch({
+						changes: {from: range[0], to: range[1], insert: text},
+					});
+				}
+			},
+		})),
+	}));
 
 /** Lint source for JSON */
 export const jsonLinter = /* #__PURE__ */ getLintSource(lintJSON);

@@ -1,4 +1,12 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
+## 2.4.0
+
+*2026-12-09*
+
+**Added**
+
+- Implemented [diagnostic actions](https://codemirror.net/docs/ref/#lint.Diagnostic.actions) for the [lint source](./README.md#lint-source) from [jsonc-linter](https://www.npmjs.com/package/jsonc-linter)
+
 ## 2.3.1
 
 *2026-11-15*
@@ -34,7 +42,7 @@
 
 **Added**
 
-- Basic [completion source](https://codemirror.net/docs/ref/#autocomplete.CompletionSource) for constants `true`, `false`, and `null`
+- Basic [completion source](./README.md#completion-source) for constants `true`, `false`, and `null`
 
 ## 2.1.3
 
@@ -75,4 +83,4 @@
 **Added**
 
 - Dialect for JSONC
-- [Lint source](https://codemirror.net/docs/ref/#lint.LintSource) for JSONC
+- [Lint source](./README.md#lint-source) for JSONC
