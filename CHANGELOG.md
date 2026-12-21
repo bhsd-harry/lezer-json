@@ -1,4 +1,12 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
+## 2.4.2
+
+*2026-12-30*
+
+**Changed**
+
+- Upgrade dependencies
+
 ## 2.4.1
 
 *2026-12-21*
