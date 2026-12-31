@@ -31,14 +31,14 @@
 	},
 	"scripts": {
 		"ls": "npm i --package-lock-only && npm ls --package-lock-only -a --omit=dev",
-		"prepublishOnly": "npm run build",
+		"prepublishOnly": "node --run build",
 		"build:parser": "lezer-generator src/json.grammar -o src/parser.js",
-		"build:core": "tsc && npm run lint:dist && cp src/parser.js dist/ && eslint --no-config-lookup -c eslint.dist.js dist/*.js",
-		"build": "npm run build:parser && npm run build:core",
+		"build:core": "tsc && node --run lint:dist && cp src/parser.js dist/ && eslint --no-config-lookup -c eslint.dist.js dist/*.js",
+		"build": "node --run build:parser && node --run build:core",
 		"lint:dist": "tsc -p tsconfig.dist.json && tsc -p tsconfig.dist.json --module nodenext",
 		"lint:ts": "tsc --noEmit && tsc -p test/tsconfig.json --noEmit && oxlint && eslint --cache .",
 		"lint:md": "myMarkdownlint",
-		"lint": "npm run lint:ts && npm run lint:md",
+		"lint": "node --run lint:ts && node --run lint:md",
 		"migrate": "oxlint-migrate",
 		"test": "rm -rf test/dist/; tsc -p test/tsconfig.json && testUtil test/dist/*.test.js"
 	},
@@ -52,7 +52,7 @@
 		}
 	},
 	"dependencies": {
-		"jsonc-linter": "^0.3.0"
+		"jsonc-linter": "^0.3.1"
 	},
 	"devDependencies": {
 		"@bhsd/code-standard": "^5.5.0",
